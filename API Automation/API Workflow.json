@@ -1,1 +1,670 @@
-
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ced26a06-12a0-484c-b77e-4da65bb43fe2",
+              "name": "your_n8n_webhook_url",
+              "value": "PASTE_YOUR_WEBHOOK_URL_HERE",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        -544
+      ],
+      "id": "608ef85c-1e69-4c9f-ab8a-5fde2438168d",
+      "name": "CONFIGUARTION"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "678ce58c-8dc3-401a-bfbd-8ce136ed98a7",
+              "name": "your_n8n_base_url",
+              "value": "http://localhost:5678/webhook-test/",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        -544
+      ],
+      "id": "c2248612-5731-4fc8-8542-8865be5f8082",
+      "name": "Base URL"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "edc22383-38ea-498e-b2f9-6f8b15922883",
+              "name": "item",
+              "value": "pizza",
+              "type": "string"
+            },
+            {
+              "id": "8568975a-8089-44c8-860c-c95a280bc942",
+              "name": "price",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "c81809f7-9b9e-4576-a2d1-0a93295c4ba3",
+              "name": "name",
+              "value": "divya",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        -544
+      ],
+      "id": "2645110b-1cb4-44f7-8d43-77a4892ee69b",
+      "name": "Respond with Menu"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -544
+      ],
+      "id": "82d534c8-f283-4a13-a551-cc425c88c0f5",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "path": "42c9a331-a60a-4d12-b7da-5d367ba4a251",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        -544
+      ],
+      "id": "5994e04c-8df7-44dd-a7bc-72d7f19244d0",
+      "name": "1. The Kitchen (GET / Menu)",
+      "webhookId": "42c9a331-a60a-4d12-b7da-5d367ba4a251"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.your_n8n_base_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        -368
+      ],
+      "id": "aab68729-d1b4-488a-91c9-227b6775f49c",
+      "name": "2. The Customer (GET with Query Parameters)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c5c6d131-bf90-4747-88a8-77fe669e18e0",
+              "name": "order",
+              "value": "pizza with extra cheese",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        -544
+      ],
+      "id": "a9396d87-b419-4fb9-a485-5c3688e45760",
+      "name": "Respond with Cheese"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6993fd9d-6b89-487b-a633-360303db9118",
+              "name": "order",
+              "value": "Plain Pizza",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        -320
+      ],
+      "id": "feffe655-8e4a-49e6-903b-9bd93fdda5a7",
+      "name": "Respond with Plain"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f1a067b5-a766-4e06-9248-002633124e81",
+              "leftValue": "={{ $json.query.order_type }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        832,
+        -368
+      ],
+      "id": "4a6a096e-13f6-42a9-9551-dd456c3dd447",
+      "name": "If Extra Cheese"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.your_n8n_base_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        -544
+      ],
+      "id": "bc8f25f5-260e-411d-99bc-5287bc93d59a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5678/webhook-test/785067e4-8ac0-4903-a0e6-096a93c71775",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "comment",
+              "value": "I'm so happy"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        -176
+      ],
+      "id": "c182d369-aa99-4e9c-9d56-9c079720ae66",
+      "name": "3. The Customer (POST with Body)"
+    },
+    {
+      "parameters": {
+        "path": "5dfd127f-e053-47df-b0a9-42b1efbd6795",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        -368
+      ],
+      "id": "a281f85c-7472-41c0-a820-261a0ca94e78",
+      "name": "2. The Kitchen (GET /order)",
+      "webhookId": "5dfd127f-e053-47df-b0a9-42b1efbd6795"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8702ad2e-b2e6-43cf-bdb7-d400692c0804",
+              "name": "status",
+              "value": "review_received",
+              "type": "string"
+            },
+            {
+              "id": "a0f757b6-aec1-45be-931f-cc2f8c0246c7",
+              "name": "your_comment",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ddb6a953-e13d-45b2-acbe-1efb38c7cf6a",
+              "name": "your_rating",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        -160
+      ],
+      "id": "a66be6e2-7afd-42aa-95d0-68818a8c9847",
+      "name": "Respond to Review"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.your_n8n_base_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        192,
+        64
+      ],
+      "id": "33a56f63-b910-44b6-9c9a-0287c2452553",
+      "name": "4. The Customer (GET with Headers/Auth)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3b4d338b-e97e-4eb7-aed1-8b91a8144aa4",
+              "leftValue": "={{ $json.headers['x-api-key'] }}",
+              "rightValue": "super-secret-key",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        848,
+        64
+      ],
+      "id": "8b5b3761-48b1-4a57-990d-0de15055628e",
+      "name": "If Authorized"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd6b2ecb-c487-4d25-8ca5-5326f25ed85a",
+              "name": "dish",
+              "value": "The Chef's Special Truffle Pasta",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        -112
+      ],
+      "id": "5827bcaa-8ad2-438b-b893-ad381de66b0d",
+      "name": "Respond with Secret"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dc8150ec-2fd6-4143-a8f5-b544b221c517",
+              "name": "error",
+              "value": "You are not authorized to see the secret dish.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        96
+      ],
+      "id": "6b9d5983-e555-4ba4-94bf-b5ba79e125ff",
+      "name": "Respond with Error"
+    },
+    {
+      "parameters": {
+        "path": "21cf8188-dcc9-4d2d-9e20-39ad5b4cee2f",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        64
+      ],
+      "id": "6fc462c6-829e-4011-a680-9d674de33a0d",
+      "name": "4. The Kitchen (GET / Secret-dish)",
+      "webhookId": "21cf8188-dcc9-4d2d-9e20-39ad5b4cee2f"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.your_n8n_base_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        192,
+        288
+      ],
+      "id": "d79ce2ab-84d4-4714-b0f2-fbb07c8fbe9b",
+      "name": "5. The Customer (Request with Timeout)"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "=785067e4-8ac0-4903-a0e6-096a93c71775",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        -160
+      ],
+      "id": "e4431d5d-783d-4f7a-bbbc-ad873e0289fb",
+      "name": "3. The Kitchen (POST/ review)",
+      "webhookId": "785067e4-8ac0-4903-a0e6-096a93c71775"
+    },
+    {
+      "parameters": {
+        "path": "60309f38-466b-4ce8-ac9b-86e32c873f53",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        288
+      ],
+      "id": "5e50f60e-4b7c-461f-8317-02bcdf4917f5",
+      "name": "5. The Kitchen (GET/ slow-service)",
+      "webhookId": "60309f38-466b-4ce8-ac9b-86e32c873f53"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        864,
+        288
+      ],
+      "id": "c907fc2e-9acc-4a81-845e-9aa929ff96ed",
+      "name": "Wait 3 seconds",
+      "webhookId": "c6b74876-fba6-4648-958f-85368cbb2c3f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "26f0c00e-705a-4ccd-b68d-78d2f1fe7eb3",
+              "name": "status",
+              "value": "Finally, your food is here!",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        288
+      ],
+      "id": "901945b7-3c07-4454-ac12-91912146c521",
+      "name": "Respond Slowly"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "CONFIGUARTION": {
+      "main": [
+        [
+          {
+            "node": "Base URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base URL": {
+      "main": [
+        [
+          {
+            "node": "2. The Customer (GET with Query Parameters)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "3. The Customer (POST with Body)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "4. The Customer (GET with Headers/Auth)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "5. The Customer (Request with Timeout)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "CONFIGUARTION",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. The Kitchen (GET / Menu)": {
+      "main": [
+        [
+          {
+            "node": "Respond with Menu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. The Customer (GET with Query Parameters)": {
+      "main": [
+        []
+      ]
+    },
+    "If Extra Cheese": {
+      "main": [
+        [
+          {
+            "node": "Respond with Cheese",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond with Plain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    },
+    "2. The Kitchen (GET /order)": {
+      "main": [
+        [
+          {
+            "node": "If Extra Cheese",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Authorized": {
+      "main": [
+        [
+          {
+            "node": "Respond with Secret",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond with Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. The Kitchen (GET / Secret-dish)": {
+      "main": [
+        [
+          {
+            "node": "If Authorized",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. The Kitchen (POST/ review)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. The Kitchen (GET/ slow-service)": {
+      "main": [
+        [
+          {
+            "node": "Wait 3 seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 3 seconds": {
+      "main": [
+        [
+          {
+            "node": "Respond Slowly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "35ef2740-c168-4a17-8b27-0d5027017d12",
+  "meta": {
+    "instanceId": "ae0f1c70341355ad76ced4556a983adfad353a80bce8ed14799f98bffdff0791"
+  },
+  "nodeGroups": [],
+  "id": "eith6ylVGpgpwKOq",
+  "tags": []
+}
