@@ -4,7 +4,7 @@ A collection of hands-on **AI, API, and workflow automation projects** built to 
 
 These projects use **n8n, APIs, Google Sheets, Gmail, and workflow automation** to build practical end-to-end solutions.
 
----
+--- 
 
 ## 🚀 Projects
 
