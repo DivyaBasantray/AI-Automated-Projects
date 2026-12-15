@@ -1,6 +1,6 @@
 # AI & Workflow Automation Projects
 
-This repo consists of a collection of hands-on **AI, API, and workflow automation projects** built to automate repetitive business processes, connect different applications, enrich data, and reduce manual effort.
+This repository consists of a collection of hands-on **AI, API, and workflow automation projects** built to automate repetitive business processes, connect different applications, enrich data, and reduce manual effort.
 
 These projects use **n8n, APIs, Google Sheets, Gmail, and workflow automation** to build practical end-to-end solutions.
 
