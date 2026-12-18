@@ -1,4 +1,4 @@
-# AI Workflow & Automate Projects
+# AI Workflow & Automated Projects
 
 This repository consists of a collection of hands-on **AI, API, and workflow automation projects** built to automate repetitive business processes, connect different applications, enrich data, and reduce manual effort.
 
