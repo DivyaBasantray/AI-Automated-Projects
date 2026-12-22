@@ -89,7 +89,7 @@ Gmail
 
 ---
 
-## 🛠️ Technologies & Tools
+##  Technologies & Tools
 
 `n8n` `REST APIs` `HTTP Requests` `Google Sheets` `Gmail` `Workflow Automation` `Data Enrichment` `API Integration`
 
