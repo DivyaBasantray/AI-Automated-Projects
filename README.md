@@ -110,7 +110,7 @@ These projects showcase practical experience in:
 
 ---
 
-##  Project Repositories
+## Project Repositories
 
 | Project | Repository |
 |---|---|
