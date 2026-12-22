@@ -95,7 +95,7 @@ Gmail
 
 ---
 
-## 🎯 What These Projects Demonstrate
+##  What These Projects Demonstrate
 
 These projects showcase practical experience in:
 
