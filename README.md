@@ -6,7 +6,7 @@ These projects use **n8n, APIs, Google Sheets, Gmail, and workflow automation** 
 
 ---
 
-##  Projects
+## Projects
 
 ### 1. API Automation Workflow
 
