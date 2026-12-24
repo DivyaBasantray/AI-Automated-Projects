@@ -120,7 +120,7 @@ These projects showcase practical experience in:
 
 ---
 
-## 👩‍💻 About
+## About
 
 I build projects around **Data Analytics, AI, and Automation**, with a focus on turning real-world business processes into practical, automated workflows.
 
